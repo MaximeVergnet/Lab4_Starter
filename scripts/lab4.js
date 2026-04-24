@@ -6,8 +6,9 @@
  * @returns The sum of the two numbers if add is true and false otherwise.
  */
 function sumValues(num1, num2, add) {
+    if(typeof num1 != 'number' || typeof num2 != 'number') return false
     if (add) {
-        const result = 0;
+        let result = 0;
 
         result = num1 + num2;
 
@@ -26,9 +27,11 @@ function sumValues(num1, num2, add) {
  */
 function discountPrices(prices, discount) {
     const discounted = []
+    if(!Array.isArray(prices)) return false;
     const length = prices.length;
     let discountedPrice = 0
     for(let i = 0; i < length; i++) {
+        if(typeof prices[i] != 'number') return false;
         discountedPrice = prices[i] * (1 - discount);
         discounted.push(discountedPrice);
     }
